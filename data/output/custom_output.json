@@ -1,0 +1,80 @@
+[
+  {
+    "full_name": "Priya Sharma",
+    "primary_email": "priya.sharma@techcorp.in",
+    "phone": "+919876543210",
+    "skills": [
+      "AWS",
+      "Docker",
+      "Kubernetes",
+      "Python",
+      "Django",
+      "JavaScript",
+      "React"
+    ],
+    "overall_confidence": 0.9213
+  },
+  {
+    "full_name": "Rahul Mehta",
+    "primary_email": "rahul.m@dataworks.io",
+    "phone": "+919123456789",
+    "skills": [
+      "Docker",
+      "PyTorch",
+      "Python",
+      "SQL",
+      "Scikit-learn",
+      "TensorFlow"
+    ],
+    "overall_confidence": 0.94
+  },
+  {
+    "full_name": "Manjunath Patil",
+    "primary_email": "manjunathpatil3155@gmail.com",
+    "phone": "+918073456789",
+    "skills": [
+      "JavaScript",
+      "Jupyter",
+      "Python",
+      "TypeScript",
+      "HTML",
+      "Java",
+      "DevOps",
+      "Machine Learning",
+      "Docker",
+      "GitHub"
+    ],
+    "overall_confidence": 0.9679
+  },
+  {
+    "full_name": "Ananya Reddy",
+    "primary_email": "ananya.r@gmail.com",
+    "phone": "+14155550123",
+    "skills": [
+      "Go",
+      "Kubernetes",
+      "PostgreSQL",
+      "Python",
+      "Redis",
+      "gRPC"
+    ],
+    "overall_confidence": 0.94
+  },
+  {
+    "full_name": "The Octocat",
+    "primary_email": null,
+    "phone": null,
+    "skills": [
+      "CSS",
+      "HTML"
+    ],
+    "overall_confidence": 0.6562
+  },
+  {
+    "full_name": "John Doe",
+    "primary_email": "john.doe@example.com",
+    "phone": null,
+    "skills": null,
+    "overall_confidence": 0.92
+  }
+]

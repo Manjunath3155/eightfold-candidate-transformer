@@ -1,0 +1,13 @@
+Recruiter Notes — Priya Sharma
+Date: 2026-06-15
+
+Spoke with Priya Sharma on 15th June regarding the Platform Engineer role. She is currently 
+at TechCorp India, working as a Senior Software Engineer. Very strong in Python and cloud 
+technologies — has hands-on experience with K8s, Docker, and AWS. Also mentioned she has 
+done some frontend work with React and knows JavaScript well.
+
+Contact: priya.sharma@techcorp.in | Phone: 9876543210
+Location: Bengaluru
+
+Overall impression: strong candidate. Recommended for next round. Has been in the industry 
+for approximately 5 years. Holds a B.Tech in Computer Science from RVCE Bengaluru (2021).

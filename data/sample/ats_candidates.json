@@ -1,0 +1,42 @@
+[
+  {
+    "applicant_name": "Priya Sharma",
+    "contact_email": "priya.sharma@techcorp.in",
+    "mobile_number": "09876543210",
+    "organization": "TechCorp India Pvt Ltd",
+    "designation": "Senior Software Engineer",
+    "applied_role": "Platform Engineer",
+    "skills_list": "Python, Django, AWS, Docker, Kubernetes",
+    "applicant_location": "Bengaluru, IN"
+  },
+  {
+    "applicant_name": "Rahul Mehta",
+    "contact_email": "rahul.m@dataworks.io",
+    "mobile_number": "+91-9123456789",
+    "organization": "DataWorks Analytics",
+    "designation": "Machine Learning Engineer",
+    "applied_role": "ML Platform Engineer",
+    "skills_list": "Python, TensorFlow, PyTorch, Scikit-learn, SQL, Docker",
+    "applicant_location": "Hyderabad, IN"
+  },
+  {
+    "applicant_name": "Manjunath Patil",
+    "contact_email": "manjunathpatil3155@gmail.com",
+    "mobile_number": "8073456789",
+    "organization": "",
+    "designation": "Student / Developer",
+    "applied_role": "Engineering Intern",
+    "skills_list": "Python, JavaScript, TypeScript, Machine Learning, DevOps, Docker",
+    "applicant_location": "Bengaluru, IN"
+  },
+  {
+    "applicant_name": "Ananya Reddy",
+    "contact_email": "ananya.r@gmail.com",
+    "mobile_number": "+1-415-555-0123",
+    "organization": "CloudBase Inc",
+    "designation": "Backend Software Developer",
+    "applied_role": "Backend Engineer",
+    "skills_list": "Go, Python, PostgreSQL, Redis, Kubernetes, gRPC",
+    "applicant_location": "San Francisco, US"
+  }
+]

@@ -1,0 +1,15 @@
+Recruiter Notes — Manjunath Patil
+Date: 2026-06-20
+
+Candidate Manjunath Patil applied for the Engineering Intern position. Currently a student 
+doing various projects in Python, JavaScript, and TypeScript. Active on GitHub 
+(github.com/Manjunath3155). Has built several projects including PipePulse (Python), 
+a chargesheet app (TypeScript), and ML lab work (Jupyter/Python).
+
+Email: manjunathpatil3155@gmail.com
+Phone: 8073456789
+Location: Bengaluru, India
+
+Shows interest in DevOps — has a Devops-Lab-Demo repo. Also has experience with 
+Machine Learning concepts. Seems enthusiastic and technically curious.
+Good communication skills during the initial screening call.
