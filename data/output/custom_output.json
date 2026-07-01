@@ -59,6 +59,30 @@
     "overall_confidence": 0.94
   },
   {
+    "full_name": "Manjunath Patil",
+    "primary_email": null,
+    "phone": null,
+    "skills": [
+      "HTML",
+      "Java",
+      "JavaScript",
+      "Jupyter",
+      "Python",
+      "TypeScript"
+    ],
+    "overall_confidence": 0.7267
+  },
+  {
+    "full_name": "The Octocat",
+    "primary_email": null,
+    "phone": null,
+    "skills": [
+      "CSS",
+      "HTML"
+    ],
+    "overall_confidence": 0.6562
+  },
+  {
     "full_name": "John Doe",
     "primary_email": "john.doe@example.com",
     "phone": null,
