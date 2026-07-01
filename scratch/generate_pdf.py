@@ -261,10 +261,9 @@ def build_pdf(filename="ManjunathPatil_manjunathpatil3155_gmail_com_Eightfold.pd
         ('RIGHTPADDING', (0,0), (-1,-1), 3),
     ]))
     story.append(norm_table)
+    story.append(Spacer(1, 4))
     
-    story.append(FrameBreak())
-    
-    # --- RIGHT COLUMN ---
+    # --- Source Trust & Survivorship ---
     story.append(Paragraph("Section 3: Source Trust & Survivorship", h1_style))
     story.append(Paragraph("<b>Survivorship operates field-level (MDM golden record pattern). Different sources win for different fields of the same candidate.</b>", body_style))
     
@@ -295,6 +294,9 @@ def build_pdf(filename="ManjunathPatil_manjunathpatil3155_gmail_com_Eightfold.pd
     story.append(Paragraph("• <b>List fields</b> (emails, phones, skills): union of all unique evidence, sorted by descending field confidence.", bullet_style))
     story.append(Paragraph("• <b>Scalar fields</b> (name, headline): highest trust wins. Tie-break: most complete value, then alphabetical source name for determinism.", bullet_style))
     
+    story.append(FrameBreak())
+    
+    # --- RIGHT COLUMN ---
     story.append(Paragraph("Section 4: Confidence Formula", h1_style))
     story.append(Paragraph("<b>field_confidence = source_trust &times; extraction_certainty &times; agreement_boost</b>", body_style))
     story.append(Paragraph("• <b>extraction_certainty</b>: 1.0 direct field, 0.7 regex/parsed, 0.5 inferred.", bullet_style))
