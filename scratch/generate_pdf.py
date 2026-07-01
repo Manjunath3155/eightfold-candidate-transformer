@@ -5,6 +5,7 @@ from reportlab.platypus import (
     BaseDocTemplate, PageTemplate, Frame, Paragraph, 
     Spacer, Table, TableStyle, FrameBreak, Preformatted
 )
+from reportlab.graphics.shapes import Drawing, Rect, String, Line
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib import colors
 from reportlab.lib.units import inch
@@ -184,49 +185,53 @@ def build_pdf(filename="ManjunathPatil_manjunathpatil3155_gmail_com_Eightfold.pd
     # --- LEFT COLUMN ---
     story.append(Paragraph("Section 1: Pipeline Architecture", h1_style))
     
-    # Preformatted architecture diagram (ASCII to avoid font issues)
-    diagram_text = (
-        "[ Raw Sources: CSV, ATS JSON, GitHub API, Recruiter Notes ]\n"
-        "                  |  raw files\n"
-        "                  v\n"
-        "         +-----------------------------+\n"
-        "         |  LAYER 1 -- INGEST          |\n"
-        "         |  One adapter per source.    |\n"
-        "         |  _safe_extract() wraps all. |\n"
-        "         |  Bad source -> [] not crash.|\n"
-        "         +-----------------------------+\n"
-        "                  |  EvidenceRecord objects\n"
-        "                  |  (source, method, field, raw_value)\n"
-        "                  v\n"
-        "         +-----------------------------+\n"
-        "         |  LAYER 2 -- CANONICAL ENGINE|\n"
-        "         |  1. Normalize               |\n"
-        "         |  2. Identity Resolution     |\n"
-        "         |  3. Survivorship Merge      |\n"
-        "         |  4. Confidence Scoring      |\n"
-        "         +-----------------------------+\n"
-        "                  |  CanonicalProfile (golden record)\n"
-        "                  v\n"
-        "         +-----------------------------+\n"
-        "         |  LAYER 3 -- PROJECTION      |\n"
-        "         |  Runtime config reshapes    |\n"
-        "         |  output. No code changes.   |\n"
-        "         |  Validate before return.    |\n"
-        "         +-----------------------------+\n"
-        "                  |  Projected JSON (validated)\n"
-        "                  v"
-    )
+    # Programmatic vector architecture diagram using ReportLab Drawing
+    draw = Drawing(column_width, 192)
+    # Background bounding box
+    draw.add(Rect(0, 0, column_width, 192, fillColor=bg_light, strokeColor=border_color, strokeWidth=0.5))
     
-    diagram_box = Table([[Preformatted(diagram_text, code_style)]], colWidths=[column_width])
-    diagram_box.setStyle(TableStyle([
-        ('BACKGROUND', (0,0), (-1,-1), bg_light),
-        ('BOX', (0,0), (-1,-1), 0.5, border_color),
-        ('TOPPADDING', (0,0), (-1,-1), 4),
-        ('BOTTOMPADDING', (0,0), (-1,-1), 4),
-        ('LEFTPADDING', (0,0), (-1,-1), 6),
-        ('RIGHTPADDING', (0,0), (-1,-1), 6),
-    ]))
-    story.append(diagram_box)
+    # Title / Top Label
+    draw.add(String(130.5, 178, "[ Raw Sources: CSV, ATS JSON, GitHub API, Recruiter Notes ]", 
+                    fontName='Helvetica-Bold', fontSize=6.2, textAnchor='middle', fillColor=primary_color))
+    
+    # Arrow 1
+    draw.add(Line(130.5, 172, 130.5, 160, strokeColor=secondary_color, strokeWidth=0.5))
+    draw.add(String(134.5, 163, "raw files", fontName='Helvetica', fontSize=5.8, fillColor=secondary_color))
+    draw.add(Line(130.5, 160, 128.0, 163, strokeColor=secondary_color, strokeWidth=0.5))
+    draw.add(Line(130.5, 160, 133.0, 163, strokeColor=secondary_color, strokeWidth=0.5))
+    
+    # Box 1: LAYER 1 -- INGEST
+    draw.add(Rect(20, 118, 221, 42, rx=3, ry=3, fillColor=colors.white, strokeColor=border_color, strokeWidth=0.5))
+    draw.add(String(26, 150, "LAYER 1 -- INGEST", fontName='Helvetica-Bold', fontSize=6.5, fillColor=accent_color))
+    draw.add(String(26, 139, "One adapter per source. _safe_extract() wraps all.", fontName='Helvetica', fontSize=6.0, fillColor=primary_color))
+    draw.add(String(26, 128, "Bad source -> [] not crash (pipeline continues robustly).", fontName='Helvetica', fontSize=6.0, fillColor=primary_color))
+    
+    # Arrow 2
+    draw.add(Line(130.5, 118, 130.5, 93, strokeColor=secondary_color, strokeWidth=0.5))
+    draw.add(String(134.5, 107, "EvidenceRecord objects", fontName='Helvetica', fontSize=5.8, fillColor=secondary_color))
+    draw.add(String(134.5, 98, "(source, method, field, raw_value)", fontName='Helvetica', fontSize=5.8, fillColor=secondary_color))
+    draw.add(Line(130.5, 93, 128.0, 96, strokeColor=secondary_color, strokeWidth=0.5))
+    draw.add(Line(130.5, 93, 133.0, 96, strokeColor=secondary_color, strokeWidth=0.5))
+    
+    # Box 2: LAYER 2 -- CANONICAL ENGINE
+    draw.add(Rect(20, 51, 221, 42, rx=3, ry=3, fillColor=colors.white, strokeColor=border_color, strokeWidth=0.5))
+    draw.add(String(26, 83, "LAYER 2 -- CANONICAL ENGINE", fontName='Helvetica-Bold', fontSize=6.5, fillColor=accent_color))
+    draw.add(String(26, 72, "1. Normalize  2. Identity Resolution (email/phone)", fontName='Helvetica', fontSize=6.0, fillColor=primary_color))
+    draw.add(String(26, 61, "3. Survivorship Merge (trust table)  4. Confidence", fontName='Helvetica', fontSize=6.0, fillColor=primary_color))
+    
+    # Arrow 3
+    draw.add(Line(130.5, 51, 130.5, 36, strokeColor=secondary_color, strokeWidth=0.5))
+    draw.add(String(134.5, 41, "CanonicalProfile (golden record)", fontName='Helvetica', fontSize=5.8, fillColor=secondary_color))
+    draw.add(Line(130.5, 36, 128.0, 39, strokeColor=secondary_color, strokeWidth=0.5))
+    draw.add(Line(130.5, 36, 133.0, 39, strokeColor=secondary_color, strokeWidth=0.5))
+    
+    # Box 3: LAYER 3 -- PROJECTION
+    draw.add(Rect(20, 0, 221, 36, rx=3, ry=3, fillColor=colors.white, strokeColor=border_color, strokeWidth=0.5))
+    draw.add(String(26, 25, "LAYER 3 -- PROJECTION", fontName='Helvetica-Bold', fontSize=6.5, fillColor=accent_color))
+    draw.add(String(26, 14, "Runtime config reshapes output. Validate dynamic schema.", fontName='Helvetica', fontSize=6.0, fillColor=primary_color))
+    draw.add(String(26, 5, "Strict policy check: required + omit -> ProjectionError.", fontName='Helvetica', fontSize=6.0, fillColor=primary_color))
+    
+    story.append(draw)
     story.append(Spacer(1, 4))
     
     story.append(Paragraph("Section 2: Normalization Rules", h1_style))
