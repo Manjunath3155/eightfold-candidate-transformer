@@ -232,11 +232,11 @@ def build_pdf(filename="ManjunathPatil_manjunathpatil3155_gmail_com_Eightfold.pd
     
     # Table of Normalization Rules
     # Column widths for the rules table
-    cell_w_field = 48
+    cell_w_field = 58
     cell_w_rule = column_width - cell_w_field - 6
     
     table_hdr_style = ParagraphStyle('TblHdr', parent=body_style, fontName='Helvetica-Bold', textColor=colors.white)
-    table_cell_style = ParagraphStyle('TblCell', parent=body_style, fontSize=7.0, leading=8.8)
+    table_cell_style = ParagraphStyle('TblCell', parent=body_style, fontSize=6.8, leading=8.2)
     table_cell_bold_style = ParagraphStyle('TblCellB', parent=table_cell_style, fontName='Helvetica-Bold')
     
     norm_data = [
@@ -255,13 +255,13 @@ def build_pdf(filename="ManjunathPatil_manjunathpatil3155_gmail_com_Eightfold.pd
         ('GRID', (0,0), (-1,-1), 0.5, border_color),
         ('ROWBACKGROUNDS', (0,1), (-1,-1), [colors.white, bg_light]),
         ('VALIGN', (0,0), (-1,-1), 'TOP'),
-        ('TOPPADDING', (0,0), (-1,-1), 2.5),
-        ('BOTTOMPADDING', (0,0), (-1,-1), 2.5),
+        ('TOPPADDING', (0,0), (-1,-1), 1.5),
+        ('BOTTOMPADDING', (0,0), (-1,-1), 1.5),
         ('LEFTPADDING', (0,0), (-1,-1), 3),
         ('RIGHTPADDING', (0,0), (-1,-1), 3),
     ]))
     story.append(norm_table)
-    story.append(Spacer(1, 4))
+    story.append(Spacer(1, 2))
     
     # --- Source Trust & Survivorship ---
     story.append(Paragraph("Section 3: Source Trust & Survivorship", h1_style))
@@ -283,8 +283,8 @@ def build_pdf(filename="ManjunathPatil_manjunathpatil3155_gmail_com_Eightfold.pd
         ('GRID', (0,0), (-1,-1), 0.5, border_color),
         ('ROWBACKGROUNDS', (0,1), (-1,-1), [colors.white, bg_light]),
         ('VALIGN', (0,0), (-1,-1), 'MIDDLE'),
-        ('TOPPADDING', (0,0), (-1,-1), 2.5),
-        ('BOTTOMPADDING', (0,0), (-1,-1), 2.5),
+        ('TOPPADDING', (0,0), (-1,-1), 1.5),
+        ('BOTTOMPADDING', (0,0), (-1,-1), 1.5),
         ('LEFTPADDING', (0,0), (-1,-1), 3),
         ('RIGHTPADDING', (0,0), (-1,-1), 3),
     ]))
