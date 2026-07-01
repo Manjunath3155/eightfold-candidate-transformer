@@ -186,50 +186,56 @@ def build_pdf(filename="ManjunathPatil_manjunathpatil3155_gmail_com_Eightfold.pd
     story.append(Paragraph("Section 1: Pipeline Architecture", h1_style))
     
     # Programmatic vector architecture diagram using ReportLab Drawing
-    draw = Drawing(column_width, 192)
+    draw = Drawing(column_width, 212)
     # Background bounding box
-    draw.add(Rect(0, 0, column_width, 192, fillColor=bg_light, strokeColor=border_color, strokeWidth=0.5))
+    draw.add(Rect(0, 0, column_width, 212, fillColor=bg_light, strokeColor=border_color, strokeWidth=0.5))
     
     # Title / Top Label
-    draw.add(String(130.5, 178, "[ Raw Sources: CSV, ATS JSON, GitHub API, Recruiter Notes ]", 
+    draw.add(String(130.5, 198, "[ Raw Sources: CSV, ATS JSON, GitHub API, Recruiter Notes ]", 
                     fontName='Helvetica-Bold', fontSize=6.2, textAnchor='middle', fillColor=primary_color))
     
     # Arrow 1
-    draw.add(Line(130.5, 172, 130.5, 160, strokeColor=secondary_color, strokeWidth=0.5))
-    draw.add(String(134.5, 163, "raw files", fontName='Helvetica', fontSize=5.8, fillColor=secondary_color))
-    draw.add(Line(130.5, 160, 128.0, 163, strokeColor=secondary_color, strokeWidth=0.5))
-    draw.add(Line(130.5, 160, 133.0, 163, strokeColor=secondary_color, strokeWidth=0.5))
+    draw.add(Line(130.5, 192, 130.5, 180, strokeColor=secondary_color, strokeWidth=0.5))
+    draw.add(String(134.5, 183, "raw files", fontName='Helvetica', fontSize=5.8, fillColor=secondary_color))
+    draw.add(Line(130.5, 180, 128.0, 183, strokeColor=secondary_color, strokeWidth=0.5))
+    draw.add(Line(130.5, 180, 133.0, 183, strokeColor=secondary_color, strokeWidth=0.5))
     
     # Box 1: LAYER 1 -- INGEST
-    draw.add(Rect(20, 118, 221, 42, rx=3, ry=3, fillColor=colors.white, strokeColor=border_color, strokeWidth=0.5))
-    draw.add(String(26, 150, "LAYER 1 -- INGEST", fontName='Helvetica-Bold', fontSize=6.5, fillColor=accent_color))
-    draw.add(String(26, 139, "One adapter per source. _safe_extract() wraps all.", fontName='Helvetica', fontSize=6.0, fillColor=primary_color))
-    draw.add(String(26, 128, "Bad source -> [] not crash (pipeline continues robustly).", fontName='Helvetica', fontSize=6.0, fillColor=primary_color))
+    draw.add(Rect(20, 138, 221, 42, rx=3, ry=3, fillColor=colors.white, strokeColor=border_color, strokeWidth=0.5))
+    draw.add(String(26, 170, "LAYER 1 -- INGEST", fontName='Helvetica-Bold', fontSize=6.5, fillColor=accent_color))
+    draw.add(String(26, 159, "One adapter per source. _safe_extract() wraps all.", fontName='Helvetica', fontSize=6.0, fillColor=primary_color))
+    draw.add(String(26, 148, "Bad source -> [] not crash (pipeline continues robustly).", fontName='Helvetica', fontSize=6.0, fillColor=primary_color))
     
     # Arrow 2
-    draw.add(Line(130.5, 118, 130.5, 93, strokeColor=secondary_color, strokeWidth=0.5))
-    draw.add(String(134.5, 107, "EvidenceRecord objects", fontName='Helvetica', fontSize=5.8, fillColor=secondary_color))
-    draw.add(String(134.5, 98, "(source, method, field, raw_value)", fontName='Helvetica', fontSize=5.8, fillColor=secondary_color))
-    draw.add(Line(130.5, 93, 128.0, 96, strokeColor=secondary_color, strokeWidth=0.5))
-    draw.add(Line(130.5, 93, 133.0, 96, strokeColor=secondary_color, strokeWidth=0.5))
+    draw.add(Line(130.5, 138, 130.5, 113, strokeColor=secondary_color, strokeWidth=0.5))
+    draw.add(String(134.5, 127, "EvidenceRecord objects", fontName='Helvetica', fontSize=5.8, fillColor=secondary_color))
+    draw.add(String(134.5, 118, "(source, method, field, raw_value)", fontName='Helvetica', fontSize=5.8, fillColor=secondary_color))
+    draw.add(Line(130.5, 113, 128.0, 116, strokeColor=secondary_color, strokeWidth=0.5))
+    draw.add(Line(130.5, 113, 133.0, 116, strokeColor=secondary_color, strokeWidth=0.5))
     
     # Box 2: LAYER 2 -- CANONICAL ENGINE
-    draw.add(Rect(20, 51, 221, 42, rx=3, ry=3, fillColor=colors.white, strokeColor=border_color, strokeWidth=0.5))
-    draw.add(String(26, 83, "LAYER 2 -- CANONICAL ENGINE", fontName='Helvetica-Bold', fontSize=6.5, fillColor=accent_color))
-    draw.add(String(26, 72, "1. Normalize  2. Identity Resolution (email/phone)", fontName='Helvetica', fontSize=6.0, fillColor=primary_color))
-    draw.add(String(26, 61, "3. Survivorship Merge (trust table)  4. Confidence", fontName='Helvetica', fontSize=6.0, fillColor=primary_color))
+    draw.add(Rect(20, 71, 221, 42, rx=3, ry=3, fillColor=colors.white, strokeColor=border_color, strokeWidth=0.5))
+    draw.add(String(26, 103, "LAYER 2 -- CANONICAL ENGINE", fontName='Helvetica-Bold', fontSize=6.5, fillColor=accent_color))
+    draw.add(String(26, 92, "1. Normalize  2. Identity Resolution (email/phone)", fontName='Helvetica', fontSize=6.0, fillColor=primary_color))
+    draw.add(String(26, 81, "3. Survivorship Merge (trust table)  4. Confidence", fontName='Helvetica', fontSize=6.0, fillColor=primary_color))
     
     # Arrow 3
-    draw.add(Line(130.5, 51, 130.5, 36, strokeColor=secondary_color, strokeWidth=0.5))
-    draw.add(String(134.5, 41, "CanonicalProfile (golden record)", fontName='Helvetica', fontSize=5.8, fillColor=secondary_color))
-    draw.add(Line(130.5, 36, 128.0, 39, strokeColor=secondary_color, strokeWidth=0.5))
-    draw.add(Line(130.5, 36, 133.0, 39, strokeColor=secondary_color, strokeWidth=0.5))
+    draw.add(Line(130.5, 71, 130.5, 56, strokeColor=secondary_color, strokeWidth=0.5))
+    draw.add(String(134.5, 61, "CanonicalProfile (golden record)", fontName='Helvetica', fontSize=5.8, fillColor=secondary_color))
+    draw.add(Line(130.5, 56, 128.0, 59, strokeColor=secondary_color, strokeWidth=0.5))
+    draw.add(Line(130.5, 56, 133.0, 59, strokeColor=secondary_color, strokeWidth=0.5))
     
     # Box 3: LAYER 3 -- PROJECTION
-    draw.add(Rect(20, 0, 221, 36, rx=3, ry=3, fillColor=colors.white, strokeColor=border_color, strokeWidth=0.5))
-    draw.add(String(26, 25, "LAYER 3 -- PROJECTION", fontName='Helvetica-Bold', fontSize=6.5, fillColor=accent_color))
-    draw.add(String(26, 14, "Runtime config reshapes output. Validate dynamic schema.", fontName='Helvetica', fontSize=6.0, fillColor=primary_color))
-    draw.add(String(26, 5, "Strict policy check: required + omit -> ProjectionError.", fontName='Helvetica', fontSize=6.0, fillColor=primary_color))
+    draw.add(Rect(20, 20, 221, 36, rx=3, ry=3, fillColor=colors.white, strokeColor=border_color, strokeWidth=0.5))
+    draw.add(String(26, 45, "LAYER 3 -- PROJECTION", fontName='Helvetica-Bold', fontSize=6.5, fillColor=accent_color))
+    draw.add(String(26, 34, "Runtime config reshapes output. Validate dynamic schema.", fontName='Helvetica', fontSize=6.0, fillColor=primary_color))
+    draw.add(String(26, 25, "Strict policy check: required + omit -> ProjectionError.", fontName='Helvetica', fontSize=6.0, fillColor=primary_color))
+    
+    # Arrow 4 (Output)
+    draw.add(Line(130.5, 20, 130.5, 5, strokeColor=secondary_color, strokeWidth=0.5))
+    draw.add(String(134.5, 10, "Projected JSON (validated)", fontName='Helvetica', fontSize=5.8, fillColor=secondary_color))
+    draw.add(Line(130.5, 5, 128.0, 8, strokeColor=secondary_color, strokeWidth=0.5))
+    draw.add(Line(130.5, 5, 133.0, 8, strokeColor=secondary_color, strokeWidth=0.5))
     
     story.append(draw)
     story.append(Spacer(1, 4))
