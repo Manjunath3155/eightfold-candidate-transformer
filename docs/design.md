@@ -1,6 +1,8 @@
-﻿# Multi-Source Candidate Data Transformer - Technical Design
+# Multi-Source Candidate Data Transformer - Technical Design
 
-**Manjunath Patil** | manjunathpatil3155@gmail.com | Eightfold Engineering Intern Assignment (Jul-Dec 2026)
+**Manjunath Patil** | manjunathpatil3155@gmail.com
+
+Eightfold AI - Engineering Intern Assignment (Jul-Dec 2026)
 
 ---
 
