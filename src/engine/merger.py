@@ -43,10 +43,11 @@ def merge_cluster(cluster: list[EvidenceRecord]) -> CanonicalProfile:
     Returns:
         A fully populated CanonicalProfile with confidence and provenance.
     """
-    # Group evidence by field
+    # Group evidence by field — skip error stub records
+    ERROR_METHODS = {"not_found", "rate_limited", "forbidden", "auth_required"}
     by_field: dict[str, list[EvidenceRecord]] = defaultdict(list)
     for record in cluster:
-        if record.normalized_value is not None or record.method in ("not_found", "rate_limited"):
+        if record.normalized_value is not None and record.method not in ERROR_METHODS:
             by_field[record.field].append(record)
 
     provenance: List[ProvenanceEntry] = []
@@ -132,7 +133,12 @@ def merge_cluster(cluster: list[EvidenceRecord]) -> CanonicalProfile:
     )
 
     # --- Generate candidate_id ---
-    candidate_id = _generate_candidate_id(emails, full_name)
+    # Collect all candidate_keys from the cluster as a fallback for email-less candidates
+    candidate_keys = list(set(
+        r.candidate_key for r in cluster
+        if r.candidate_key and r.candidate_key != full_name
+    ))
+    candidate_id = _generate_candidate_id(emails, full_name, candidate_keys)
 
     # --- Compute overall confidence ---
     overall_confidence = compute_overall_confidence(field_confidences)
@@ -451,13 +457,26 @@ def _merge_links(by_field: dict[str, list[EvidenceRecord]]) -> Links:
     )
 
 
-def _generate_candidate_id(emails: list[str], full_name: str) -> str:
+def _generate_candidate_id(
+    emails: list[str],
+    full_name: str,
+    candidate_keys: list[str] | None = None,
+) -> str:
     """
-    Generate a deterministic candidate ID.
+    Generate a deterministic candidate ID via SHA-256.
     
-    Based on SHA-256 of sorted email list + normalized name.
-    Same inputs always produce the same ID.
+    Hash input: sorted emails + normalized name + sorted candidate keys.
+    
+    Fallback chain for uniqueness:
+    1. emails (strongest — globally unique)
+    2. full_name (always present)
+    3. candidate_keys (source-specific identifiers like GitHub usernames,
+       ATS IDs, etc. — prevents collisions when two candidates share
+       a name and both lack emails)
     """
     key_parts = sorted(emails) + [full_name.lower().strip()]
+    if not emails and candidate_keys:
+        # No emails — include candidate keys to prevent collisions
+        key_parts.extend(sorted(set(candidate_keys)))
     key_string = "|".join(key_parts)
     return hashlib.sha256(key_string.encode("utf-8")).hexdigest()[:16]

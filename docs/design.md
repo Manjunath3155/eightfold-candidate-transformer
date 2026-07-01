@@ -50,7 +50,7 @@ Sources (CSV, ATS JSON, GitHub API, Recruiter Notes .txt)
 | Field | Format | Rule |
 |---|---|---|
 | phones[] | E.164 via `phonenumbers` | Default region: IN (documented assumption, tagged `assumed_default_region` in provenance) |
-| dates | YYYY-MM | "present"/"current" → `end: null`, never a guessed date |
+| dates | YYYY-MM or YYYY | "present"/"current" → `null`. Year-only ("2021") stays "2021" — never inflated to "2021-01" (inventing a month violates the core principle) |
 | country | ISO-3166 alpha-2 | Set only from structured field or unambiguous "City, Country" pattern; null otherwise |
 | skills[] | Canonical name | Alias table (JS/ES6→JavaScript, K8s→Kubernetes, etc.) — scoped-down ESCO/O*NET pattern |
 | emails[] | Lowercased, trimmed | Sorted by confidence descending — `emails[0]` is deterministically the highest-confidence email |
@@ -81,15 +81,23 @@ Bands: 0.85–1.0 High | 0.60–0.84 Medium | 0.30–0.59 Low | null = unknown (
 
 ## Configurable Output (The Required Twist)
 
-The config JSON is **never baked into the engine** — Layer 3 reads it at runtime. Path resolution supports three shapes: plain (`full_name`), dot (`location.city`), and array-map (`skills[].name`). Conflict rule: `required: true` + `on_missing: "omit"` → required wins, treated as error — silently dropping a required field would itself be a "confidently wrong" output.
+The config JSON is **never baked into the engine** — Layer 3 reads it at runtime. Path resolution supports four shapes: plain (`full_name`), dot (`location.city`), array-index (`emails[0]`), and array-map (`skills[].name`). Conflict rule: `required: true` + `on_missing: "omit"` → required wins, treated as error — silently dropping a required field would itself be a "confidently wrong" output.
+
+**`candidate_id`:** SHA-256 of `sorted(emails) + normalized_name`. If no emails exist, source-specific candidate keys (GitHub usernames, ATS IDs) are included to prevent collisions between email-less candidates sharing a name.
 
 ## Edge Cases Handled
 
 1. **Missing/corrupt source** → skip with warning, continue. One bad source never crashes the batch.
 2. **Same person, conflicting values** (e.g., two CSV rows with same email, different titles) → email-based clustering, field-level survivorship, losing value preserved in provenance.
-3. **Phone without country code** → default region IN via `phonenumbers`, tagged `assumed_default_region` in provenance (reads differently from a number with an explicit code).
-4. **GitHub API failure** → 404 tagged `not_found` vs. 403/429 tagged `rate_limited` — meaningfully different situations.
+3. **Phone without country code** → default region IN via `phonenumbers`, tagged `assumed_default_region` in provenance.
+4. **GitHub API failure** → 404 tagged `not_found`. 403 checked against `x-ratelimit-remaining` header: 0 = `rate_limited`, non-zero = genuine `forbidden`. 429 = `rate_limited`. 401 = `auth_required` with log hint to set `GITHUB_TOKEN` env var.
 5. **Duplicate rows in same source** → collapse after normalization, don't double-count toward confidence.
+6. **Name-only match across clusters** → logged as potential match for manual review, never auto-merged. Two "Priya Sharma"s at different companies are different people.
+
+**Documented field gaps in sample output:**
+- `years_experience`: populated only when a source explicitly states it (e.g., recruiter notes "5 years experience"). `null` for candidates without this data — never computed from employment dates since none of the implemented sources provide date ranges.
+- `location.region`: always `null` — none of the four implemented source types provide a sub-national administrative division.
+- `headline`: populated from GitHub bio or ATS title, `null` when absent. Never invented.
 
 ## Deliberate Descoping
 

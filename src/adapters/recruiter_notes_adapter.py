@@ -76,9 +76,17 @@ EDUCATION_PATTERNS = [
     ),
 ]
 
-# Experience duration pattern
+# Experience duration pattern — handles multiple natural phrasings:
+# "approximately 5 years of experience"
+# "in the industry for approximately 5 years"
+# "5 years experience"
+# "~3 yrs exp"
 YEARS_EXP_PATTERN = re.compile(
-    r'(?:approximately|about|around|~)?\s*(\d+)\s*(?:years?|yrs?)\s*(?:of\s+)?(?:experience|exp\.?|in the industry)',
+    r'(?:'
+    r'(?:approximately|about|around|~)?\s*(\d+)\s*(?:years?|yrs?)\s*(?:of\s+)?(?:experience|exp\.?|in the industry)'
+    r'|'
+    r'(?:in the industry|experience|working)\s+(?:for\s+)?(?:approximately|about|around|~)?\s*(\d+)\s*(?:years?|yrs?)'
+    r')',
     re.IGNORECASE
 )
 
@@ -212,11 +220,13 @@ class RecruiterNotesAdapter(BaseAdapter):
         # --- Extract years of experience ---
         exp_match = YEARS_EXP_PATTERN.search(text)
         if exp_match:
+            # The alternation regex has group(1) or group(2) — take whichever matched
+            years_str = exp_match.group(1) or exp_match.group(2)
             records.append(EvidenceRecord(
                 source=self.SOURCE_NAME,
                 method="regex_extract",
                 field="years_experience",
-                raw_value=int(exp_match.group(1)),
+                raw_value=int(years_str),
                 candidate_key=candidate_key,
                 extra={"filename": filename},
             ))

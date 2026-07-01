@@ -21,7 +21,7 @@
       "other": []
     },
     "headline": null,
-    "years_experience": null,
+    "years_experience": 5.0,
     "skills": [
       {
         "name": "AWS",
@@ -186,9 +186,14 @@
         "field": "education",
         "source": "recruiter_notes",
         "method": "regex_extract"
+      },
+      {
+        "field": "years_experience",
+        "source": "recruiter_notes",
+        "method": "regex_extract"
       }
     ],
-    "overall_confidence": 0.9213
+    "overall_confidence": 0.8819
   },
   {
     "candidate_id": "a44d88dbb35bb819",
