@@ -100,5 +100,14 @@ Layer 3 reads a runtime JSON config. Same pipeline engine, zero code changes. Su
 
 ---
 
+## Section 8: Verification & Testing
+
+- **72 Test Cases**: 27 normalizer tests, 11 edge case tests, and 34 hard stress cases.
+- **Determinism**: Assures byte-identical output serialization for same inputs (no random IDs or non-deterministic structures).
+- **Garbage Isolation**: Verified crash-free execution on malformed, binary, or structured-mismatch source files.
+- **Validation**: Assures structural compliance via Pydantic canonical models and dynamic runtime schema checks.
+
+---
+
 **Sources:** Recruiter CSV + ATS JSON (structured) | GitHub API + Recruiter Notes (unstructured) — 4 of 6 options, >=1 from each required group.
 **Constraints:** deterministic (same inputs -> byte-identical output, verified by test), robust (zero crashes on garbage inputs), explainable (every field traceable to source and method in provenance).
