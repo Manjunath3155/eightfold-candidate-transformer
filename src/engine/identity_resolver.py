@@ -36,6 +36,14 @@ def resolve_identities(records: list[EvidenceRecord]) -> list[list[EvidenceRecor
     if not records:
         return []
 
+    # Filter out error/failure stub records — these indicate source failures,
+    # not actual candidate data. Including them would create ghost candidates.
+    ERROR_METHODS = {"not_found", "rate_limited", "forbidden", "auth_required"}
+    records = [r for r in records if r.method not in ERROR_METHODS]
+
+    if not records:
+        return []
+
     # Phase 1: Index records by their candidate_key and normalized values
     email_index: dict[str, set[int]] = defaultdict(set)      # email → record indices
     phone_index: dict[str, set[int]] = defaultdict(set)      # E.164 phone → record indices
@@ -96,9 +104,11 @@ def resolve_identities(records: list[EvidenceRecord]) -> list[list[EvidenceRecor
         for i in range(1, len(indices_list)):
             union(indices_list[0], indices_list[i])
 
-    # Phase 3b: Merge clusters that share an exact normalized full name.
-    # This handles GitHub profiles (which often lack public email) merging
-    # with structured sources that have the same person's name.
+    # Phase 3b: Detect (but do NOT auto-merge) clusters sharing an exact name.
+    # Name-only matching is too risky for auto-merge: two "John Smith"s or 
+    # two "Priya Sharma"s in different companies are different people.
+    # Our principle: false merge is catastrophically worse than false split.
+    # Instead, we LOG potential matches for manual review.
     name_index: dict[str, set[int]] = defaultdict(set)
     for idx, record in enumerate(records):
         if record.field == "full_name" and record.normalized_value:
@@ -109,21 +119,12 @@ def resolve_identities(records: list[EvidenceRecord]) -> list[list[EvidenceRecor
     for name, cluster_roots in name_index.items():
         unique_roots = list(set(find(r) for r in cluster_roots))
         if len(unique_roots) > 1:
-            # Merge all clusters that share this exact name
-            for i in range(1, len(unique_roots)):
-                # Find representative indices for these roots
-                for idx in range(len(records)):
-                    if find(idx) == unique_roots[0]:
-                        idx_a = idx
-                        break
-                for idx in range(len(records)):
-                    if find(idx) == unique_roots[i]:
-                        idx_b = idx
-                        break
-                union(idx_a, idx_b)
-                logger.info(
-                    f"Merged clusters by exact name match: '{name}'"
-                )
+            logger.info(
+                f"Potential match detected (name overlap: '{name}') across "
+                f"{len(unique_roots)} clusters. NOT auto-merging — "
+                f"conservative policy: false merge > false split in hiring. "
+                f"Manual review recommended."
+            )
 
     # Phase 4: Collect clusters
     clusters: dict[int, list[int]] = defaultdict(list)

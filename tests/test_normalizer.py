@@ -118,8 +118,7 @@ class TestDateNormalization:
 
     def test_year_only(self):
         result = normalize_date("2021")
-        assert result is not None
-        assert "2021" in result
+        assert result == "2021"  # Year only — never invent a month
 
 
 class TestLocationParsing:

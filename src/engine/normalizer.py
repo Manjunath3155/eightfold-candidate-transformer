@@ -161,6 +161,7 @@ def normalize_date(raw_date: str) -> Optional[str]:
     Normalize a date string to YYYY-MM format.
     
     "present", "current", "ongoing" → None (meaning current role, not unknown).
+    Year-only inputs like "2021" → "2021" (never invent a month that wasn't stated).
     """
     if not raw_date:
         return None
@@ -169,6 +170,12 @@ def normalize_date(raw_date: str) -> Optional[str]:
     if raw_date in ("present", "current", "ongoing", "now", "till date"):
         return None  # Represents "current" — preserved semantically, not guessed
 
+    # Check for year-only BEFORE dateutil, because dateutil defaults to Jan 1st
+    # which would invent precision that doesn't exist in the source.
+    year_only_match = re.fullmatch(r'((?:19|20)\d{2})', raw_date.strip())
+    if year_only_match:
+        return year_only_match.group(1)  # "2021" stays "2021", never "2021-01"
+
     try:
         parsed = dateparser.parse(raw_date)
         if parsed:
@@ -176,10 +183,10 @@ def normalize_date(raw_date: str) -> Optional[str]:
     except (ValueError, OverflowError):
         pass
 
-    # Try extracting just a year
+    # Fallback: try extracting just a year from a longer string
     year_match = re.search(r'\b(19|20)\d{2}\b', raw_date)
     if year_match:
-        return f"{year_match.group(0)}-01"  # Default to January if only year
+        return year_match.group(0)  # Year only — don't invent a month
 
     return None
 

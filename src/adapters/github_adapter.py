@@ -12,6 +12,7 @@ These are meaningfully different and tagged accordingly in provenance.
 """
 
 import logging
+import os
 from typing import List
 
 import requests
@@ -23,6 +24,19 @@ logger = logging.getLogger(__name__)
 
 GITHUB_API_BASE = "https://api.github.com"
 REPOS_PER_PAGE = 30  # Enough to get a representative language sample
+
+
+def _build_headers() -> dict[str, str]:
+    """Build API request headers, with optional token for higher rate limits.
+    
+    Unauthenticated: 60 requests/hour.
+    With GITHUB_TOKEN env var: 5000 requests/hour.
+    """
+    headers = {"Accept": "application/vnd.github.v3+json"}
+    token = os.environ.get("GITHUB_TOKEN")
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    return headers
 
 
 class GitHubAdapter(BaseAdapter):
@@ -82,7 +96,7 @@ class GitHubAdapter(BaseAdapter):
         try:
             resp = requests.get(
                 f"{GITHUB_API_BASE}/users/{username}",
-                headers={"Accept": "application/vnd.github.v3+json"},
+                headers=_build_headers(),
                 timeout=10,
             )
 
@@ -96,11 +110,43 @@ class GitHubAdapter(BaseAdapter):
                     candidate_key=username,
                 )]
 
-            if resp.status_code in (403, 429):
-                logger.warning(f"[{self.SOURCE_NAME}] Rate limited for user: {username}")
+            if resp.status_code == 429:
+                # Explicit rate limit response
+                logger.warning(f"[{self.SOURCE_NAME}] Rate limited (429) for user: {username}")
                 return [EvidenceRecord(
                     source=self.SOURCE_NAME,
                     method="rate_limited",
+                    field="full_name",
+                    raw_value=None,
+                    candidate_key=username,
+                )]
+
+            if resp.status_code == 403:
+                # 403 can mean rate limit OR genuine forbidden (private, IP block, etc.)
+                # Check x-ratelimit-remaining header to distinguish.
+                remaining = resp.headers.get("x-ratelimit-remaining")
+                if remaining is not None and int(remaining) == 0:
+                    method = "rate_limited"
+                    logger.warning(f"[{self.SOURCE_NAME}] Rate limited (403, x-ratelimit-remaining=0) for user: {username}")
+                else:
+                    method = "forbidden"
+                    logger.warning(f"[{self.SOURCE_NAME}] Forbidden (403) for user: {username}")
+                return [EvidenceRecord(
+                    source=self.SOURCE_NAME,
+                    method=method,
+                    field="full_name",
+                    raw_value=None,
+                    candidate_key=username,
+                )]
+
+            if resp.status_code == 401:
+                logger.warning(
+                    f"[{self.SOURCE_NAME}] Unauthorized (401) for user: {username}. "
+                    f"Set GITHUB_TOKEN env var for authenticated access."
+                )
+                return [EvidenceRecord(
+                    source=self.SOURCE_NAME,
+                    method="auth_required",
                     field="full_name",
                     raw_value=None,
                     candidate_key=username,
@@ -185,7 +231,7 @@ class GitHubAdapter(BaseAdapter):
             resp = requests.get(
                 f"{GITHUB_API_BASE}/users/{username}/repos",
                 params={"sort": "updated", "per_page": REPOS_PER_PAGE, "type": "owner"},
-                headers={"Accept": "application/vnd.github.v3+json"},
+                headers=_build_headers(),
                 timeout=10,
             )
 

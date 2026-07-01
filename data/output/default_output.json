@@ -343,64 +343,23 @@
     },
     "links": {
       "linkedin": null,
-      "github": "https://github.com/Manjunath3155",
+      "github": null,
       "portfolio": null,
       "other": []
     },
-    "headline": "Professional bug creator, occasional fixer.",
+    "headline": null,
     "years_experience": null,
     "skills": [
       {
-        "name": "JavaScript",
-        "confidence": 1.0,
-        "sources": [
-          "ats_json",
-          "github_api",
-          "recruiter_notes"
-        ]
-      },
-      {
-        "name": "Jupyter",
-        "confidence": 1.0,
-        "sources": [
-          "github_api",
-          "recruiter_notes"
-        ]
-      },
-      {
-        "name": "Python",
-        "confidence": 1.0,
-        "sources": [
-          "ats_json",
-          "github_api",
-          "recruiter_notes"
-        ]
-      },
-      {
-        "name": "TypeScript",
-        "confidence": 1.0,
-        "sources": [
-          "ats_json",
-          "github_api",
-          "recruiter_notes"
-        ]
-      },
-      {
-        "name": "HTML",
-        "confidence": 0.9,
-        "sources": [
-          "github_api"
-        ]
-      },
-      {
-        "name": "Java",
-        "confidence": 0.9,
-        "sources": [
-          "github_api"
-        ]
-      },
-      {
         "name": "DevOps",
+        "confidence": 0.805,
+        "sources": [
+          "ats_json",
+          "recruiter_notes"
+        ]
+      },
+      {
+        "name": "JavaScript",
         "confidence": 0.805,
         "sources": [
           "ats_json",
@@ -416,6 +375,22 @@
         ]
       },
       {
+        "name": "Python",
+        "confidence": 0.805,
+        "sources": [
+          "ats_json",
+          "recruiter_notes"
+        ]
+      },
+      {
+        "name": "TypeScript",
+        "confidence": 0.805,
+        "sources": [
+          "ats_json",
+          "recruiter_notes"
+        ]
+      },
+      {
         "name": "Docker",
         "confidence": 0.7,
         "sources": [
@@ -424,6 +399,13 @@
       },
       {
         "name": "GitHub",
+        "confidence": 0.25,
+        "sources": [
+          "recruiter_notes"
+        ]
+      },
+      {
+        "name": "Jupyter",
         "confidence": 0.25,
         "sources": [
           "recruiter_notes"
@@ -490,28 +472,13 @@
       },
       {
         "field": "full_name",
-        "source": "github_api",
-        "method": "api_field"
-      },
-      {
-        "field": "full_name",
         "source": "recruiter_notes",
         "method": "regex_extract"
-      },
-      {
-        "field": "headline",
-        "source": "github_api",
-        "method": "api_field"
       },
       {
         "field": "location",
         "source": "ats_json",
         "method": "direct_field"
-      },
-      {
-        "field": "location",
-        "source": "github_api",
-        "method": "api_field"
       },
       {
         "field": "location",
@@ -522,11 +489,6 @@
         "field": "skills",
         "source": "ats_json",
         "method": "direct_field"
-      },
-      {
-        "field": "skills",
-        "source": "github_api",
-        "method": "api_field"
       },
       {
         "field": "skills",
@@ -544,7 +506,7 @@
         "method": "direct_field"
       }
     ],
-    "overall_confidence": 0.9679
+    "overall_confidence": 0.967
   },
   {
     "candidate_id": "09feade5d9add528",
@@ -682,74 +644,6 @@
       }
     ],
     "overall_confidence": 0.94
-  },
-  {
-    "candidate_id": "4e69048aaa4e1567",
-    "full_name": "The Octocat",
-    "emails": [],
-    "phones": [],
-    "location": {
-      "city": "San Francisco",
-      "region": null,
-      "country": null
-    },
-    "links": {
-      "linkedin": null,
-      "github": "https://github.com/octocat",
-      "portfolio": "https://github.blog",
-      "other": []
-    },
-    "headline": null,
-    "years_experience": null,
-    "skills": [
-      {
-        "name": "CSS",
-        "confidence": 0.9,
-        "sources": [
-          "github_api"
-        ]
-      },
-      {
-        "name": "HTML",
-        "confidence": 0.9,
-        "sources": [
-          "github_api"
-        ]
-      }
-    ],
-    "experience": [
-      {
-        "company": "github",
-        "title": null,
-        "start": null,
-        "end": null,
-        "summary": null
-      }
-    ],
-    "education": [],
-    "provenance": [
-      {
-        "field": "full_name",
-        "source": "github_api",
-        "method": "api_field"
-      },
-      {
-        "field": "location",
-        "source": "github_api",
-        "method": "api_field"
-      },
-      {
-        "field": "skills",
-        "source": "github_api",
-        "method": "api_field"
-      },
-      {
-        "field": "experience",
-        "source": "github_api",
-        "method": "api_field"
-      }
-    ],
-    "overall_confidence": 0.6562
   },
   {
     "candidate_id": "9e8060577c5a96cc",

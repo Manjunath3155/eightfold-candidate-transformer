@@ -33,18 +33,16 @@
     "primary_email": "manjunathpatil3155@gmail.com",
     "phone": "+918073456789",
     "skills": [
+      "DevOps",
       "JavaScript",
-      "Jupyter",
+      "Machine Learning",
       "Python",
       "TypeScript",
-      "HTML",
-      "Java",
-      "DevOps",
-      "Machine Learning",
       "Docker",
-      "GitHub"
+      "GitHub",
+      "Jupyter"
     ],
-    "overall_confidence": 0.9679
+    "overall_confidence": 0.967
   },
   {
     "full_name": "Ananya Reddy",
@@ -59,16 +57,6 @@
       "gRPC"
     ],
     "overall_confidence": 0.94
-  },
-  {
-    "full_name": "The Octocat",
-    "primary_email": null,
-    "phone": null,
-    "skills": [
-      "CSS",
-      "HTML"
-    ],
-    "overall_confidence": 0.6562
   },
   {
     "full_name": "John Doe",

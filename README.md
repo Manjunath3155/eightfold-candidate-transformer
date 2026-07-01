@@ -32,6 +32,11 @@ cd eightfold-candidate-transformer
 
 # Install dependencies
 pip install -r requirements.txt
+
+# (Optional) Set GitHub token for higher API rate limits (60 → 5000 req/hour)
+# Required for large batches with many GitHub profiles
+export GITHUB_TOKEN=your_token_here  # Linux/Mac
+# $env:GITHUB_TOKEN="your_token_here"  # PowerShell
 ```
 
 ### Run with Default Config
