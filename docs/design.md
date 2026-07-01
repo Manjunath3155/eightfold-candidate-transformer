@@ -118,3 +118,51 @@ Conflict rule: required:true combined with on_missing:omit raises a ProjectionEr
 - **Scale optimisations** - at the assignment test size, the current approach is fine. At production scale, email-domain blocking before Union-Find would be the next step.
 
 *Sources implemented: Recruiter CSV + ATS JSON (structured) | GitHub API + Recruiter Notes (unstructured) - 4 of 6 options, at least one from each group.*
+
+---
+
+## Sample Canonical Output Snippet
+
+Below is a trimmed example of a resolved candidate profile (Priya Sharma) in default output format:
+
+```json
+{
+  "candidate_id": "c45e94f3809063d4",
+  "full_name": "Priya Sharma",
+  "emails": [
+    "priya.sharma@techcorp.in",
+    "priya.s.personal@gmail.com"
+  ],
+  "phones": [
+    "+919876543210"
+  ],
+  "location": {
+    "city": "Bengaluru",
+    "region": null,
+    "country": "IN"
+  },
+  "headline": null,
+  "skills": [
+    {
+      "name": "AWS",
+      "confidence": 0.805,
+      "sources": ["ats_json", "recruiter_notes"]
+    },
+    {
+      "name": "Docker",
+      "confidence": 0.805,
+      "sources": ["ats_json", "recruiter_notes"]
+    }
+  ],
+  "years_experience": 5.0,
+  "overall_confidence": 0.8819,
+  "provenance": [
+    {
+      "field": "emails",
+      "source": "ats_json",
+      "method": "direct_field"
+    }
+  ]
+}
+```
+
